@@ -70,8 +70,9 @@ code = [p for p in re.split(r"([\[\]{}])", code) if p] # splits code into sectio
 
 
 
-t = [0,0,0,0,0,0,0] # tape
-p = 3 # where the pointer is on the tape
+mode = 0 # 0 = numbers, 1 = unicode
+t = [0,1,2,3,4,5,6] # tape
+p = 3 #    ^ where the pointer is on the tape
 b = [2,2] # how far each border is from the pointer
 m = 0 # memory value
 
@@ -86,30 +87,57 @@ def dec():global t,p;t[p]-=1
 def sl():global p;p+=1
 def sr():global p;p-=1
 
-
+def rr():global t,p,b;s=p-b[0];e=p+b[1];t[s:e+1]=[t[e]]+t[s:e]
+def rl():global t,p,b;s=p-b[0];e=p+b[1];t[s:e+1]=t[s+1:e+1]+[t[s]]
 
 def bil():global b;b[0]-=1;bcheck()
 def bol():global b;b[0]+=1;bcheck()
 def bir():global b;b[1]-=1;bcheck()
 def bor():global b;b[1]+=1;bcheck()
+
 def mw():global t,p,m;m=t[p]
 def mz():global m;m=0
 
 
-# TO DO: RL, RR, LIP, LOP, LIM, LOM, IN, OUT
+
 
 
 def in_():
-    global p
     a=input()
-    if a[0] == "n":p = int(a[1:])
-#    if not 2**127-1 >= p:
-#        p = -2**127 + (p - 2**127-1) >= -2**127: 
-    elif a[0] == "u":
-        if len(a)==2:p=ord(a[1])
-        else:print("ERROR: bad unicode input");quit()
-    else:print("ERROR: invalid input format");quit()
+    if not a: print("ERROR: no input");quit()
+    if a[0]=="n":t[p]=(int(a[1:])+2**127)%2**128-2**127
+    elif a[0]=="u":
+        if len(a)!=2:print("ERROR: bad unicode input");quit()
+        t[p]=ord(a[1])
+
+def out():global t,p;print(t[p]) if mode==0 else print(chr(t[p]))
 
 
-def out():
-    ""
+# TO DO: LIP, LOP, LIM, LOM
+
+
+
+# lip
+# loop in pointer
+# if pv is less than or equal to zero, skip forward
+# otherwise, continue
+# 
+
+def lip():
+    global t,p
+    if t[p]<=0:
+        ''#skip forwards
+
+def lop():
+    global t,p
+    if t[p]>0:
+        ''#loop back
+
+
+def lim():
+    ''
+
+
+# lim
+# loop in memory
+# 
