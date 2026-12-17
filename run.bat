@@ -1,5 +1,5 @@
 @echo off
-py compiler.py
+py phantasm.py
 pause
 
 :: so python doesn't instantly close after a quit()

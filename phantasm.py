@@ -1,4 +1,4 @@
-# if you can see this, im still working on the compiler
+# if you can see this, im still working on the executer
 
 
 
