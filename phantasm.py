@@ -111,10 +111,10 @@ def lom():
 # 
 
 
-ex = {"+":inc,"-":dec,"/":sl,"\\":sr,"(":rl,")":rr,"<":bil,"≤":bol,">":bir,"≥":bor,"[":lip,"]":lop,"{":lim,"}":lom,"^":mw,"'":mz,".":out,",":in_}
+x = {"+":inc,"-":dec,"/":sl,"\\":sr,"(":rl,")":rr,"<":bil,"≤":bol,">":bir,"≥":bor,"[":lip,"]":lop,"{":lim,"}":lom,"^":mw,"'":mz,".":out,",":in_}
 
 
 for i in range(len(code)):
-    ex[code[i]]()
+    x[code[i]]()
 
 print(t)
