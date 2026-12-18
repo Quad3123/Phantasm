@@ -89,16 +89,19 @@ def out():global t,p;print(t[p]) if mode==0 else print(chr(t[p]))
 def lip():
     global t,p
     if t[p]<=0:
-        ''#skip forwards
+        'jump forwards'
 
 def lop():
     global t,p
     if t[p]>0:
-        ''#loop back
+        'loop back'
 
-
+# need to give each memloop an id or something
 def lim():
-    ''
+    if m!=0:
+        ''
+    else:'jump forwards'
+
 
 def lom():
     ''
