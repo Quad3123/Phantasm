@@ -111,10 +111,19 @@ def lom():
 # 
 
 
-x = {"+":inc,"-":dec,"/":sl,"\\":sr,"(":rl,")":rr,"<":bil,"≤":bol,">":bir,"≥":bor,"[":lip,"]":lop,"{":lim,"}":lom,"^":mw,"'":mz,".":out,",":in_}
 
+####
+x = {"+":"inc","-":"dec","/":"sl","\\":"sr","(":"rl",")":"rr","<":"bil","≤":"bol",">":"bir","≥":"bor","[":"lip","]":"lop","{":"lim","}":"lom","^":"mw","'":"mz",".":"out",",":"in_"}
 
+# binds functions to dict
+class bind(dict):
+    def __getitem__(self, key: str) -> None:
+        (lambda fn: fn())(globals()[super().__getitem__(key)])
+        
+# bind for x
+act = bind(x)
+
+# run code
 for i in range(len(code)):
-    x[code[i]]()
-
-print(t)
+    act[code[i]]
+####
