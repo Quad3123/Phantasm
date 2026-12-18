@@ -19,68 +19,38 @@
 
 # IMPORTS
 import re
-
-
-validCommands = {
-    "+",
-    "-",
-    "(",
-    ")",
-    "/",
-    "\\", # have to put 2 backslashes here bc python
-    "<",
-    "≤",
-    ">",
-    "≥",
-    "[",
-    "]",
-    "{",
-    "}",
-    "^",
-    "'",
-    ".",
-    ","}
-
-loopStack = []
-
+valid_commands = {"+","-","(",")","/","\\","<","≤",">","≥","[","]","{","}","^","'",".",","}
+loop_stack = []
 code = input()
-headerLeft = headerRight = 0 # keeps both headers as 0 if none are found
+header_left = header_right = 0 # keeps both headers as 0 if none are found
 if len(code) == 0: print("ERROR: no code") ; quit() # quits if there's no code
 if code[0].isdecimal(): # if theres a header... this assumes that if the first character is a number it must be the header and not a comment
     match = re.match(r"^(\d+)\s+(\d+)(.*)$", code) # splits up the parts
-    if match: headerLeft, headerRight, code = match.groups() ; headerLeft = int(headerLeft) ; headerRight = int(headerRight)
-    else: headerLeft = headerRight = 0
-
-code = "".join(char for char in code if char in validCommands) # removes comments
-
+    if match: header_left, header_right, code = match.groups() ; header_left = int(header_left) ; header_right = int(header_right)
+    else: header_left = header_right = 0
+code = "".join(char for char in code if char in valid_commands) # removes comments
 for i in range(len(code)):
-    if code[i] == "[": loopStack.append("]") # if the start of a pointer loop is found, push its inverse to the loop stack
-    if code[i] == "{": loopStack.append("}") # same for memory loops
+    if code[i] == "[": loop_stack.append("]") # if the start of a pointer loop is found, push its inverse to the loop stack
+    if code[i] == "{": loop_stack.append("}") # same for memory loops
     if code[i] == "]" or code[i] == "}": # if the end of a loop is found
-        if len(loopStack) == 0: print("ERROR: loop closed when none was opened") ; quit()
-        elif code[i] != loopStack.pop(): print("ERROR: mismatched brackets") ; quit()
-if len(loopStack) > 0: print("ERROR: unclosed loop") ; quit() # quits if any loops are left open
+        if len(loop_stack) == 0: print("ERROR: loop closed when none was opened") ; quit()
+        elif code[i] != loop_stack.pop(): print("ERROR: mismatched brackets") ; quit()
+if len(loop_stack) > 0: print("ERROR: unclosed loop") ; quit() # quits if any loops are left open
+code = list(code) # turns code into a list
 
-
-
-code = [p for p in re.split(r"([\[\]{}])", code) if p] # splits code into sections seperated by loops
-
-
-
-
-
+##################################################################
+# code is a list of commands, ex: ["+",">"]
 
 mode = 0 # 0 = numbers, 1 = unicode
 t = [0,1,2,3,4,5,6] # tape
 p = 3 #    ^ where the pointer is on the tape
-b = [2,2] # how far each border is from the pointer
+b = [header_left,header_right] # how far each border is from the pointer
 m = 0 # memory value
-
+    
 def bcheck():
     global b
-    if b[0]<0: print("ERROR: border location");quit()
+    if b[0]<0:print("ERROR: border location");quit()
 
-# done
 def inc():global t,p;t[p] += 1
 def dec():global t,p;t[p]-=1
 
@@ -116,13 +86,6 @@ def out():global t,p;print(t[p]) if mode==0 else print(chr(t[p]))
 # TO DO: LIP, LOP, LIM, LOM
 
 
-
-# lip
-# loop in pointer
-# if pv is less than or equal to zero, skip forward
-# otherwise, continue
-# 
-
 def lip():
     global t,p
     if t[p]<=0:
@@ -137,7 +100,18 @@ def lop():
 def lim():
     ''
 
+def lom():
+    ''
 
 # lim
 # loop in memory
 # 
+
+
+ex = {"+":inc,"-":dec,"/":sl,"\\":sr,"(":rl,")":rr,"<":bil,"≤":bol,">":bir,"≥":bor,"[":lip,"]":lop,"{":lim,"}":lom,"^":mw,"'":mz,".":out,",":in_}
+
+
+for i in range(len(code)):
+    ex[code[i]]()
+
+print(t)
