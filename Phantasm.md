@@ -9,8 +9,8 @@ Phantasm has unbounded data storage, potential for all arithmetic operations, co
 | MV        | Memory Value  | The V stored within the ME, commonly referred to as M                                                       |
 | P         | Pointer       | A specific E on the tape                                                                                    |
 | PV        | Pointer Value | The V stored within the PE                                                                                  |
-| LB        | Left Border   | A border (not E) between the leftmost RE and the rightmost LGE                                              |
-| RB        | Right Border  | A border (not E) between the rightmost RE and the leftmost RGE                                              |
+| LB        | Left Border   | A border (not E) *between* the leftmost RE and the rightmost LGE                                            |
+| RB        | Right Border  | A border (not E) *between* the rightmost RE and the leftmost RGE                                            |
 | R         | Real          | Es that are on the tape between the LB & RB                                                                 |
 | G         | Ghost         | Es that are on the tape outside of the LB & RB                                                              |
 | LC        | Loop Counter  | A 32-bit unsigned V assigned to each RL that tracks passes of the loop. Nested RLs have their own unique LC |
@@ -23,26 +23,26 @@ R, G, L, and R can be used as prefixes.
 
 RL is Repetition Loop
 
-| Command | Assembly                | Description                                                                                                                                                                                                                                |
-| ------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| +       | INC<br>INCrement        | Increase the PV by 1                                                                                                                                                                                                                       |
-| -       | DEC<br>DECrement        | Decrease the PV by 1                                                                                                                                                                                                                       |
-| (       | RL<br>Rotate Left       | Rotate all RVs left                                                                                                                                                                                                                        |
-| )       | RR<br>Rotate Right      | Rotate all RVs right                                                                                                                                                                                                                       |
-| /       | SL<br>Shift Left        | Shift all Vs left                                                                                                                                                                                                                          |
-| \       | SR<br>Shift Right       | Shift all Vs right                                                                                                                                                                                                                         |
-| <       | BIL<br>Border Left In   | Move the LB in one E                                                                                                                                                                                                                       |
-| ≤       | BOL<br>Border Left Out  | Move the LB out one E                                                                                                                                                                                                                      |
-| >       | BIR<br>Border Right In  | Move the RB in one E                                                                                                                                                                                                                       |
-| ≥       | BOR<br>Border Right Out | Move the RB out one E                                                                                                                                                                                                                      |
-| [       | LIP<br>Loop Pointer In  | PV ≤ 0<br>- jump forward to and continue from the command directly after the corresponding ]                                                                                                                                               |
-| ]       | LOP<br>Loop Pointer Out | PV > 0<br>- jump back to and continue from the command directly after the corresponding [                                                                                                                                                  |
-| {       | LIM<br>Loop Memory In   | if MV = 0<br>- jump forward to and continue from the command directly after the corresponding }<br>if MV ≠ 0<br>- Set LM to MV and LC to \|MV\|<br>- if MV > 0<br>- - enter the loop normally<br>- if MV < 0<br>- - enter the loop Inverted |
-| }       | LOM<br>Loop Memory Out  | DEC LC by 1<br>add \|LM\|-\|MV\| to LC<br>if LC = 0<br>- continue to the next command<br>if LC ≠ 0<br>- jump back to and continue from the command directly after the corresponding {                                                      |
-| ^       | MW<br>Memory Write      | Write the PV to the ME                                                                                                                                                                                                                     |
-| '       | MZ<br>Memory Zero       | Reset the MV to zero                                                                                                                                                                                                                       |
-| .       | OUT<br>OUTput           | Output the PV in Unicode                                                                                                                                                                                                                   |
-| ,       | IN<br>INput             | Take a Unicode input and write it at the PV                                                                                                                                                                                                |
+| Command | Assembly                | Description                                                                                                                                                                                                                                 |
+| ------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| +       | INC<br>INCrement        | Increase the PV by 1                                                                                                                                                                                                                        |
+| -       | DEC<br>DECrement        | Decrease the PV by 1                                                                                                                                                                                                                        |
+| (       | RL<br>Rotate Left       | Rotate all RVs left                                                                                                                                                                                                                         |
+| )       | RR<br>Rotate Right      | Rotate all RVs right                                                                                                                                                                                                                        |
+| /       | SL<br>Shift Left        | Shift all Vs left                                                                                                                                                                                                                           |
+| \       | SR<br>Shift Right       | Shift all Vs right                                                                                                                                                                                                                          |
+| <       | BLI<br>Border Left In   | Move the LB in one E                                                                                                                                                                                                                        |
+| ≤       | BLO<br>Border Left Out  | Move the LB out one E                                                                                                                                                                                                                       |
+| >       | BRI<br>Border Right In  | Move the RB in one E                                                                                                                                                                                                                        |
+| ≥       | BRO<br>Border Right Out | Move the RB out one E                                                                                                                                                                                                                       |
+| [       | LPI<br>Loop Pointer In  | PV ≤ 0<br>- jump forward to and continue from the command directly after the corresponding ]                                                                                                                                                |
+| ]       | LPO<br>Loop Pointer Out | PV > 0<br>- jump back to and continue from the command directly after the corresponding [                                                                                                                                                   |
+| {       | LMI<br>Loop Memory In   | if MV = 0<br>- jump forward to and continue from the command directly after the corresponding }<br>if MV ≠ 0<br>- Set LM to MV and LC to \|MV\|<br>- if MV > 0<br>- - enter the loop normally<br>- if MV < 0<br>- - enter the loop Inverted |
+| }       | LMO<br>Loop Memory Out  | DEC LC by 1<br>add \|LM\|-\|MV\| to LC<br>if LC = 0<br>- continue to the next command<br>if LC ≠ 0<br>- jump back to and continue from the command directly after the corresponding {                                                       |
+| ^       | MW<br>Memory Write      | Write the PV to the ME                                                                                                                                                                                                                      |
+| '       | MZ<br>Memory Zero       | Reset the MV to zero                                                                                                                                                                                                                        |
+| .       | OUT<br>OUTput           | Output the PV in Unicode                                                                                                                                                                                                                    |
+| ,       | IN<br>INput             | Take a Unicode input and write it at the PV                                                                                                                                                                                                 |
 
 #### Change + -
 Vs will overflow or underflow, should the conditions arise
@@ -63,10 +63,10 @@ when the loop begins, 2 special values are assigned to both brackets
 - LM, or Loop Memory  
 
 LC keeps track of how many loops there are remaining to execute, and can be changed with the help of the LM  
-LM never changes throughout the loop, and is the V that M was at the start of the loop
+LM never changes throughout the loop, and is the V that M was when the loop was initialised
   
 if MV < 0, the loop is executed Inverted  
-Inverted execution changes:  
+Inverted execution changes: 
 
 | +   | -   |
 | --- | --- |
@@ -95,6 +95,13 @@ which is `... 0 | P0 | 0 ...`
 
 
 # Examples
+## cat
+`,[/,]\[\]/[./]`
+(shifts can be inverted)
+basically:
+- take an input and move over. do this until an input is 0
+- move back until the pointer is just before the start
+- output each character in the order they were inputted
 ## Idioms
 Idioms are small command-like structures  
 
